@@ -180,15 +180,16 @@ class GameServer {
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
   @override Widget build(BuildContext context)=>Scaffold(body: SafeArea(child: Center(child: Padding(
-    padding: const EdgeInsets.all(24), child: Column(mainAxisAlignment:MainAxisAlignment.center,children:[
-      const Icon(Icons.nights_stay_rounded,size:76,color:gold), const SizedBox(height:18),
-      const Text('ليلة المافيا',style:TextStyle(fontSize:34,fontWeight:FontWeight.bold,letterSpacing:1)),
-      const SizedBox(height:8),const Text('الثقة قد تكون أخطر من الخيانة',style:TextStyle(color:muted)),
-      const SizedBox(height:44),
+    padding: const EdgeInsets.symmetric(horizontal:24, vertical:18), child: Column(mainAxisAlignment:MainAxisAlignment.center,children:[
+      ClipRRect(borderRadius:BorderRadius.circular(22),child:Image.asset('assets/images/mafia_banner.jpg',height:205,width:double.infinity,fit:BoxFit.cover)),
+      const SizedBox(height:18),
+      const Text('ليلة المافيا',style:TextStyle(fontSize:32,fontWeight:FontWeight.bold,letterSpacing:1,color:gold)),
+      const SizedBox(height:7),const Text('الثقة قد تكون أخطر من الخيانة',style:TextStyle(color:muted)),
+      const SizedBox(height:32),
       _bigButton(context,'وضع المسير',Icons.admin_panel_settings,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const HostPage()))),
-      const SizedBox(height:16),
+      const SizedBox(height:14),
       _bigButton(context,'وضع اللاعب',Icons.person_search,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const PlayerJoinPage()))),
-      const SizedBox(height:30),const Text('اللعب المحلي عبر نقطة اتصال Wi-Fi',style:TextStyle(color:muted,fontSize:12))
+      const SizedBox(height:22),const Text('6 لاعبين • أدوار سرية • ليل ونهار',style:TextStyle(color:muted,fontSize:12))
     ])))));
 }
 Widget _bigButton(BuildContext c,String t,IconData i,VoidCallback f)=>SizedBox(width:double.infinity,height:58,child:FilledButton.icon(onPressed:f,icon:Icon(i),label:Text(t,style:const TextStyle(fontSize:17,fontWeight:FontWeight.bold)),style:FilledButton.styleFrom(backgroundColor:panel,foregroundColor:gold,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(16),side:const BorderSide(color:gold,width:.6)))));
@@ -251,47 +252,14 @@ class _HostPageState extends State<HostPage>{
   String _phaseName(String p)=>{'lobby':'الردهة','night':'الليل','day':'النهار','ended':'انتهت اللعبة'}[p]??p;
 }
 
-class PlayerJoinPage extends StatefulWidget {
-  const PlayerJoinPage({super.key});
-  @override
-  State<PlayerJoinPage> createState() => _PlayerJoinPageState();
-}
-
-class _PlayerJoinPageState extends State<PlayerJoinPage> {
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('الانضمام إلى اللعبة')),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(22),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.qr_code_scanner, size: 72, color: gold),
-              const SizedBox(height: 16),
-              titleText('امسح رمز المسير'),
-              const SizedBox(height: 8),
-              const Text(
-                'تأكد أنك متصل بنقطة اتصال هاتف المسير.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: muted),
-              ),
-              const SizedBox(height: 22),
-              FilledButton.icon(
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const ScannerPage()),
-                ),
-                icon: const Icon(Icons.camera_alt),
-                label: const Text('فتح الكاميرا ومسح QR'),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+class PlayerJoinPage extends StatefulWidget {const PlayerJoinPage({super.key});@override State<PlayerJoinPage> createState()=>_PlayerJoinPageState();}
+class _PlayerJoinPageState extends State<PlayerJoinPage>{
+  @override void dispose(){name.dispose();super.dispose();}
+  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('الانضمام إلى اللعبة')),body:Center(child:Padding(padding:const EdgeInsets.all(22),child:Column(mainAxisSize:MainAxisSize.min,children:[
+    const Icon(Icons.qr_code_scanner,size:72,color:gold),const SizedBox(height:16),titleText('امسح رمز المسير'),
+    const SizedBox(height:8),const Text('تأكد أنك متصل بنقطة اتصال هاتف المسير.',textAlign:TextAlign.center,style:TextStyle(color:muted)),
+    const SizedBox(height:22),FilledButton.icon(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>ScannerPage())),icon:const Icon(Icons.camera_alt),label:const Text('فتح الكاميرا ومسح QR')),
+  ])))));
 }
 
 class ScannerPage extends StatefulWidget {const ScannerPage({super.key});@override State<ScannerPage> createState()=>_ScannerPageState();}
