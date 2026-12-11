@@ -253,13 +253,41 @@ class _HostPageState extends State<HostPage>{
 }
 
 class PlayerJoinPage extends StatefulWidget {const PlayerJoinPage({super.key});@override State<PlayerJoinPage> createState()=>_PlayerJoinPageState();}
-class _PlayerJoinPageState extends State<PlayerJoinPage>{
-  @override void dispose(){name.dispose();super.dispose();}
-  @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('الانضمام إلى اللعبة')),body:Center(child:Padding(padding:const EdgeInsets.all(22),child:Column(mainAxisSize:MainAxisSize.min,children:[
-    const Icon(Icons.qr_code_scanner,size:72,color:gold),const SizedBox(height:16),titleText('امسح رمز المسير'),
-    const SizedBox(height:8),const Text('تأكد أنك متصل بنقطة اتصال هاتف المسير.',textAlign:TextAlign.center,style:TextStyle(color:muted)),
-    const SizedBox(height:22),FilledButton.icon(onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>ScannerPage())),icon:const Icon(Icons.camera_alt),label:const Text('فتح الكاميرا ومسح QR')),
-  ])))));
+class _PlayerJoinPageState extends State<PlayerJoinPage> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('الانضمام إلى اللعبة')),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(22),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.qr_code_scanner, size: 72, color: gold),
+              const SizedBox(height: 16),
+              titleText('امسح رمز المسير'),
+              const SizedBox(height: 8),
+              const Text(
+                'تأكد أنك متصل بنقطة اتصال هاتف المسير.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: muted),
+              ),
+              const SizedBox(height: 22),
+              FilledButton.icon(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => ScannerPage()),
+                ),
+                icon: const Icon(Icons.camera_alt),
+                label: const Text('فتح الكاميرا ومسح QR'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class ScannerPage extends StatefulWidget {const ScannerPage({super.key});@override State<ScannerPage> createState()=>_ScannerPageState();}
